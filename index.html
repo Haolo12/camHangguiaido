@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề cương ôn tập Sử 11TN - Cuối kì I</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --hover: #f1f5f9;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-text: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-text: #991b1b;
+      --accent: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .counter {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .reset-btn:hover {
+      background: var(--hover);
+      border-color: #cbd5e1;
+    }
+
+    .reset-btn:active {
+      transform: scale(0.98);
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .doc-header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-school {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .doc-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      color: var(--text);
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .q-stem {
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--hover);
+      border-color: #cbd5e1;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .status-mark {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .passage {
+      background: #f8fafc;
+      border-left: 3px solid #cbd5e1;
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .passage-source {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-row {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tf-row.row-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+    }
+
+    .tf-row.row-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+    }
+
+    .tf-text {
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    .tf-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-width: 60px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tf-btn:hover:not(:disabled) {
+      background: var(--hover);
+      border-color: #cbd5e1;
+    }
+
+    .tf-btn:disabled {
+      cursor: default;
+    }
+
+    .tf-btn.is-correct {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .tf-btn.is-wrong {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .doc-end {
+      text-align: center;
+      font-weight: 700;
+      margin-top: 28px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 600px) {
+      .tf-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .tf-actions {
+        justify-content: flex-end;
+      }
+
+      .question-card {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="counter" id="counter">Đã làm: 0 / 64</div>
+      <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <div class="doc-school">THPT TRUNG PHÚ</div>
+      <div class="doc-title">ĐỀ CƯƠNG ÔN TẬP SỬ 11TN KIỂM TRA CUỐI KÌ HỌC KÌ 1</div>
+    </div>
+
+    <h2 class="section-title">PHẦN 1. TRẮC NGHIỆM</h2>
+    <div id="mcqContainer"></div>
+
+    <h2 class="section-title">Phần 2. Trắc nghiệm đúng - sai</h2>
+    <div id="tfContainer"></div>
+
+    <div class="doc-end">HẾT</div>
+  </main>
+
+  <script>
+    const mcqData = [
+      {
+        id: "mcq-1",
+        stem: "<strong>Câu 1.</strong> Cách mạng tháng Mười Nga năm 1917 thắng lợi, Chính quyền Xô viết đầu tiên được thành lập do ai đứng đầu?",
+        options: [
+          "A. Lê-nin.",
+          "B. Xta-lin.",
+          "C. Pu-tin.",
+          "D. Goóc-ba-chốp."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-2",
+        stem: "<strong>Câu 2.</strong> Khi mới thành lập, Liên Xô gồm 4 nước Cộng hoà Xô Viết là",
+        options: [
+          "A. Nga, Ba Lan, Bê-lô-rút-xi-a và Lít-va.",
+          "B. Nga, U-crai-na, Bê-lô-rút-xi-a và Ngoại Cáp-ca-dơ.",
+          "C. Nga, U-crai-na, Môn-đô-va và Lát-vi-a.",
+          "D. Nga, U-crai-na, Tuốc-mê-nix-tan và Ác-mê-ni-a."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-3",
+        stem: "<strong>Câu 3.</strong> Tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô viết năm 1922 là",
+        options: [
+          "A. bình đẳng về mọi mặt.",
+          "B. phân biệt về tôn giáo.",
+          "C. cưỡng ép về văn hóa.",
+          "D. phân biệt về sắc tộc."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-4",
+        stem: "<strong>Câu 4.</strong> Sau thắng lợi của cách mạng tháng Mười Nga, đập tan bộ máy nhà nước cũ, xây dựng bộ máy nhà nước mới của những người lao động được xem là",
+        options: [
+          "A. chiến lược phát triển của chính quyền Xô viết.",
+          "B. mục tiêu trước mắt của chính quyền Xô viết.",
+          "C. nhiệm vụ hàng đầu của chính quyền Xô viết.",
+          "D. mục tiêu hàng đầu của chính quyền Xô viết."
+        ],
+        answer: 2
+      },
+      {
+        id: "mcq-5",
+        stem: "<strong>Câu 5.</strong> Đến năm 1940, Liên Xô bao gồm bao nhiêu nước?",
+        options: [
+          "A. 4 nước.",
+          "B. 5 nước.",
+          "C. 15 nước.",
+          "D. 14 nước."
+        ],
+        answer: 2
+      },
+      {
+        id: "mcq-6",
+        stem: "<strong>Câu 6.</strong> Tháng 1-1924, bản Hiến pháp đầu tiên của Liên Xô chính thức được",
+        options: [
+          "A. thông qua.",
+          "B. biên soạn.",
+          "C. xoá bỏ.",
+          "D. xây dựng."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-7",
+        stem: "<strong>Câu 7.</strong> Tháng 1-1924, Liên Xô đã thông qua",
+        options: [
+          "A. bản Hiệp ước Liên bang.",
+          "B. bản Hiến pháp đầu tiên.",
+          "C. chính sách “kinh tế mới”.",
+          "D. Sắc lệnh “hòa bình”."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-8",
+        stem: "<strong>Câu 8.</strong> Cơ sở việc hợp tác của các nước Cộng hòa Xô viết thành một nhà nước theo Hiến pháp (1924) của Liên Xô là",
+        options: [
+          "A. thỏa thuận.",
+          "B. tự nguyện.",
+          "C. bắt buộc",
+          "D. thương lượng."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-9",
+        stem: "<strong>Câu 9.</strong> Sự kiện nào diễn ra ở Liên Xô ngày 21-1-1924?",
+        options: [
+          "A. V.I. Lê-nin qua đời.",
+          "B. Josef Stalin qua đời.",
+          "C. Vladimur Putin lên nắm chính quyền.",
+          "D. M.S. Gorbachyov lên nắm chính quyền."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-10",
+        stem: "<strong>Câu 10.</strong> Người lãnh đạo công cuộc xây dựng và bảo vệ đất nước Liên Xô sau khi Lê-nin qua đời là:",
+        options: [
+          "A. V.I.Lê-nin.",
+          "B. Josef Stalin.",
+          "C. Vladimir Putin.",
+          "D. M.S. Gorbachyov."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-11",
+        stem: "<strong>Câu 11.</strong> Theo Hiến pháp Liên Xô biện pháp giải quyết vấn đề dân tộc là dựa trên nguyên tắc",
+        options: [
+          "A. bình đẳng và tình hữu nghị giữa các dân tộc.",
+          "B. cạnh tranh và hợp tác kinh tế giữa các dân tộc.",
+          "C. tôn trọng chủ quyền lãnh thổ giữa các dân tộc.",
+          "D. không can thiệp vào công việc nội bộ của nhau."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-12",
+        stem: "<strong>Câu 12.</strong> Công cuộc xây dựng chủ nghĩa xã hội đặt ra yêu cầu gì đối với các dân tộc trên lãnh thổ nước Nga Xô viết?",
+        options: [
+          "A. Một, hai dân tộc lớn liên minh với nhau giành quyền lực.",
+          "B. Liên minh, đoàn kết với nhau nhằm tăng cường sức mạnh.",
+          "C. Độc lập với nhau để phát huy sức mạnh của mỗi dân tộc.",
+          "D. Yêu cầu liên kết với các nước bên ngoài để nhận giúp đỡ."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-13",
+        stem: "<strong>Câu 13.</strong> Cuộc cách mạng tháng Hai năm 1917 ở Nga là cuộc cách mạng có tính chất gì?",
+        options: [
+          "A. Dân chủ tư sản kiểu cũ.",
+          "B. Cách mạng dân tộc dân chủ.",
+          "C. Dân chủ tư sản kiểu mới.",
+          "D. Cách mạng giải phóng dân tộc"
+        ],
+        answer: 2
+      },
+      {
+        id: "mcq-14",
+        stem: "<strong>Câu 14.</strong> Chính quyền cách mạng được thành lập sau cách mạng tháng Hai năm 1917 ở Nga là",
+        options: [
+          "A. nền chuyên chính của giai cấp vô sản.",
+          "B. nền chuyên chính chế độ phong kiến",
+          "C. chính phủ tư sản lâm thời phản động.",
+          "D. chính quyền do giai cấp tư sản lập ra"
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-15",
+        stem: "<strong>Câu 15.</strong> Sự kiện nào sau đây được xem là mở đường cho sự ra đời Liên bang Cộng hòa xã hội chủ nghĩa Xô viết?",
+        options: [
+          "A. Cách mạng tháng Hai năm 1917 ở Nga.",
+          "B. Cách mạng tháng Mười Nga năm 1917.",
+          "C. Cách mạng Nga năm 1905 - 1907.",
+          "D. Chiến tranh thế giới thứ nhất (1914)."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-16",
+        stem: "<strong>Câu 16.</strong> Ngày 30-12-1922, Đại hội lần thứ nhất các Xô viết toàn Liên bang đã thông qua bản Tuyên ngôn thành lập Liên bang cộng hoà xã hội chủ nghĩa Xô Viết tại",
+        options: [
+          "A. Mát-xcơ-va.",
+          "B. Xta-ling-grát.",
+          "C. Pê-tơ-rô-grat.",
+          "D. Điện Xmô-nưi"
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-17",
+        stem: "<strong>Câu 17.</strong> Biểu tượng trên Quốc huy của Liên Xô theo Hiến pháp (1924) là",
+        options: [
+          "A. búa liềm trên quả địa cầu.",
+          "B. ngôi sao vàng năm cánh.",
+          "C. Lê-nin cầm cờ đỏ búa liềm.",
+          "D. bánh răng và bông lúa nước."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-18",
+        stem: "<strong>Câu 18.</strong> Sau cuộc chiến đấu chống thù tronggiặc ngoài, công cuộc xây dựng chủ nghĩa xã hội đặt ra yêu cầu gì đối với các dân tộc trên lãnh thổ nước Nga Xô viết?",
+        options: [
+          "A. Một, hai dân tộc lớn liên minh với nhau giành quyền lực.",
+          "B. Liên minh, đoàn kết với nhau nhằm tăng cường sức mạnh.",
+          "C. Độc lập với nhau để phát huy sức mạnh của mỗi dân tộc.",
+          "D. Liên kết với các nước bên ngoài để nhận sự giúp đỡ."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-19",
+        stem: "<strong>Câu 19.</strong> Đối với Liên Xô,sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết <strong>không</strong> có ý nghĩa nào sau đây?",
+        options: [
+          "A. Thể hiện sức mạnh đoàn kết, giúp đỡ nhau giữa các dân tộc Xô viết.",
+          "B. Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết.",
+          "C. Tăng cường vị thế của Nhà nước Liên Xô trên trường quốc tế.",
+          "D. Trở thành biểu tượng và chỗ dựa cho phong trào cách mạng thế giới."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-20",
+        stem: "<strong>Câu 20.</strong> Đối với quốc tế,sự ra đời của Liên bang Cộng hoà xã hội chủ nghĩa Xô viết <strong>không</strong> có ý nghĩa nào sau đây?",
+        options: [
+          "A. Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết.",
+          "B. Cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở Á, Phi, Mỹ La-tinh.",
+          "C. Tạo tiền đề cho sự ra đời của hệ thống xã hội chủ nghĩa trên thế giới.",
+          "D. Trở thành biểu tượng và chỗ dựa cho phong trào cách mạng thế giới."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-21",
+        stem: "<strong>Câu 21.</strong> Nội dung nào sau đây <strong>không</strong> phải là tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết?",
+        options: [
+          "A. Sự bình đẳng về mọi mặt giữa các dân tộc.",
+          "B. Quyền dân tộc tự quyết của các dân tộc.",
+          "C. Xây dựng một cộng đồng anh em giữa các dân tộc.",
+          "D. Xây dựng nền chuyên chính dân chủ tư sản."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-22",
+        stem: "<strong>Câu 22.</strong> Nội dung nào sau đây phản ánh <strong>đúng</strong> sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết (Liên Xô) năm 1922?",
+        options: [
+          "A. Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết.",
+          "B. Phù hợp với xu thế phát triển chung của thế giới lúc bấy giờ.",
+          "C. Đáp ứng được nhiệm vụ cấp bách trong đấu tranh chống ngoại xâm.",
+          "D. Chưa phù hợp với nguyện vọng các dân tộc trên đất nước Xô viết."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-23",
+        stem: "<strong>Câu 23.</strong> Nhiệm vụ nào sau đây <strong>không</strong> được nhân dân các nước Đông Âu thực hiện trong giai đoạn 1945 – 1949?",
+        options: [
+          "A. Tiến hành cải cách ruộng đất.",
+          "B. Quốc hữu hóa tài sản tư bản.",
+          "C. Tiến hành chiến tranh du kích.",
+          "D. Thực các quyền tự do, dân chủ."
+        ],
+        answer: 2
+      },
+      {
+        id: "mcq-24",
+        stem: "<strong>Câu 24.</strong> Ngày 30-12-1922, tại Mát-xcơ-va, Đại hội lần thứ nhất các Xô viết toàn Liên bang đã thông qua",
+        options: [
+          "A. bản Hiệp ước Liên bang.",
+          "B. bản Hiến pháp đầu tiên.",
+          "C. chính sách “Kinh tế mới”.",
+          "D. sắc lệnh “Hòa bình”."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-25",
+        stem: "<strong>Câu 25.</strong> Thắng lợi của Hồng quân Liên Xô đã tạo điều kiện cho sự ra đời của nhà nước dân chủ nhân dân ở các nước",
+        options: [
+          "A. Đông Âu.",
+          "B. Tây Âu.",
+          "C. Nam Âu.",
+          "D. Bắc Âu."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-26",
+        stem: "<strong>Câu 26.</strong> Từ 1949 đến những năm 70, các nước Đông Âu tiến hành",
+        options: [
+          "A. xây dựng chủ nghĩa xã hội.",
+          "B. công cuộc khôi phục kinh tế.",
+          "C. chiến tranh giải phóng dân tộc.",
+          "D. viện trợ để Việt Nam đánh Mỹ."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-27",
+        stem: "<strong>Câu 27.</strong> Năm 1949, quốc gia nào sau đây đã lựa chọn con đường đi lên chủ nghĩa xã hội?",
+        options: [
+          "A. Trung Quốc.",
+          "B. Việt Nam.",
+          "C. Triều Tiên.",
+          "D. Cu-ba."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-28",
+        stem: "<strong>Câu 28.</strong> Nước Cộng hòa Nhân dân Trung Hoa thành lập sau cuộc nội chiến giữa Đảng Cộng sản Trung Quốc và",
+        options: [
+          "A. phát xít Nhật.",
+          "B. đế quốc Mỹ.",
+          "C. Quốc Dân đảng.",
+          "D. thực dân Pháp."
+        ],
+        answer: 2
+      },
+      {
+        id: "mcq-29",
+        stem: "<strong>Câu 29.</strong> Sự kiện nào sau đây đánh dấu cả nước Việt Nam tiến lên xây dựng chủ nghĩa xã hội?",
+        options: [
+          "A. Hiệp định Giơ-ne-vơ được ký kết.",
+          "B. Miền Nam hoàn toàn giải phóng.",
+          "C. Hiệp định Paris được ký kết.",
+          "D. Chiến thắng Điện Biên Phủ."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-30",
+        stem: "<strong>Câu 30.</strong> Quốc gia nào sau đây <strong>không</strong> lựa chọn con đường đi lên chủ nghĩa xã hội từ 1945 đến những năm 70 của thế kỉ XX?",
+        options: [
+          "A. Cu-ba.",
+          "B. Hàn Quốc.",
+          "C. Ba Lan.",
+          "D. Lào."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-31",
+        stem: "<strong>Câu 31.</strong> Sau khi giải phóng miền Nam thống nhất đất nước 1975, Việt Nam đã phát triển theo con đường nào?",
+        options: [
+          "A. Thể chế Quân chủ lập hiến.",
+          "B. Xu hướng tư bản chủ nghĩa.",
+          "C. Thể chế Cộng hòa Tổng thống.",
+          "D. Tiến lên xây dựng chủ nghĩa xã hội."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-32",
+        stem: "<strong>Câu 32.</strong> Sau khi hoàn thành cách mạng giải phóng dân tộc 1975, nước Cộng hòa Dân chủ Nhân dân Lào chính thức thành lập và phát triển treo con đường nào?",
+        options: [
+          "A. Thể chế Quân chủ lập hiến.",
+          "B. Xu hướng tư bản chủ nghĩa.",
+          "C. Thể chế Cộng hòa Tổng thống.",
+          "D. Xây dựng chủ nghĩa xã hội."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-33",
+        stem: "<strong>Câu 33.</strong> Trước những khó khăn, thách thức và chính sách cấm vận của Mỹ, nhân dân Cu-ba vẫn kiên định đi theo",
+        options: [
+          "A. thể chế Quân chủ lập hiến.",
+          "B. xu hướng tư bản chủ nghĩa.",
+          "C. thể chế Cộng hòa Tổng thống.",
+          "D. con đường xã hội chủ nghĩa."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-34",
+        stem: "<strong>Câu 34.</strong> Quá trình phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đã",
+        options: [
+          "A. trở thành một hệ thống ở châu Âu.",
+          "B. trở thành một một hệ thống ở châu Á.",
+          "C. trở thành một hệ thống ở châu Mỹ La-tinh.",
+          "D. trở thành một hệ thống thế giới."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-35",
+        stem: "<strong>Câu 35.</strong> Nội dung nào sau đây phản ánh <strong><em>đúng</em></strong> sự kiện diễn ra ở Nhà nước Liên bang Xô viết vào tháng 12 năm 1991?",
+        options: [
+          "A. Nhà nước Liên bang Xô viết ra đời.",
+          "B. Nước Nga Xô viết được thành lập.",
+          "C. Liên Xô xây dựng thành công chủ nghĩa xã hội.",
+          "D. Nhà nước Liên bang Xô viết tan rã."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-36",
+        stem: "<strong>Câu 36.</strong> Nội dung nào sau đây phản ánh <strong><em>đúng</em></strong> tác động của sự kiện Nhà nước Liên bang Xô viết tan rã vào tháng 12 năm 1991?",
+        options: [
+          "A. Chế độ Quân chủ lập hiến sụp đổ.",
+          "B. Chế độ Tư bản chủ nghĩa sụp đổ.",
+          "C. Chế độ Cộng hòa Tổng thống sụp đổ.",
+          "D. Chế độ Xã hội chủ nghĩa sụp đổ."
+        ],
+        answer: 3
+      },
+      {
+        id: "mcq-37",
+        stem: "<strong>Câu 37.</strong> Nội dung nào sau đây phản ánh <strong><em>đúng</em></strong> nguyên nhân cơ bản dẫn tới sự khủng hoảng và sụp đổ của chủ nghĩa xã hội ở Liên Xô và Đông Âu?",
+        options: [
+          "A. Không tiến hành cải tổ khi đất nước lâm vào khủng hoảng.",
+          "B. Chậm áp dụng những thành tựu khoa học – kĩ thuật vào sản xuất.",
+          "C. Đường lối lãnh đạo mang tính chủ quan, duy ý chí.",
+          "D. Tiếp tục duy trì mô hình cũ của chủ nghĩa xã hội."
+        ],
+        answer: 2
+      },
+      {
+        id: "mcq-38",
+        stem: "<strong>Câu 38.</strong> Nội dung nào dưới đây <strong><em>không</em></strong> phản ánh đúng nguyên nhân dẫn đến sự sụp đổ của mô hình xã hội chủ nghĩa ở Đông Âu và Liên Xô?",
+        options: [
+          "A. Phạm nhiều sai lầm nghiêm trọng trong quá trình cải cách, cải tổ.",
+          "B. Chế độ xã hội chủ nghĩa không phù hợp với nguyện vọng của nhân dân.",
+          "C. Không bắt kịp sự phát triển của cuộc cách mạng khoa học -công nghệ.",
+          "D. Hoạt động chống phá của các thế lực thù địch trong và ngoài nước."
+        ],
+        answer: 1
+      },
+      {
+        id: "mcq-39",
+        stem: "<strong>Câu 39.</strong> Các nước Đông Âu nổi dậy giành chính quyền thành lập nhà nước dân chủ nhân dân nhờ được sự giúp đở của",
+        options: [
+          "A. Liên Xô.",
+          "B. Mỹ.",
+          "C. Anh.",
+          "D. Pháp."
+        ],
+        answer: 0
+      },
+      {
+        id: "mcq-40",
+        stem: "<strong>Câu 40.</strong> Nội dung nào sau đây <strong>không</strong> phải là tư tưởng chỉ đạo của Lê-nin trong việc thành lập Liên bang Cộng hoà xã hội chủ nghĩa Xô viết?",
+        options: [
+          "A. Sự bình đẳng về mọi mặt giữa các dân tộc.",
+          "B. Quyền dân tộc tự quyết của các dân tộc.",
+          "C. Xây dựng một cộng đồng anh em giữa các dân tộc.",
+          "D. Xây dựng nền chuyên chính dân chủ tư sản."
+        ],
+        answer: 3
+      }
+    ];
+
+    const tfData = [
+      {
+        id: "tf-1",
+        stem: "<strong>Câu 1.</strong> Đọc đoạn tư liệu và chọn đúng hoặc sai ở mỗi ý A, B, C, D:",
+        passage: "“Đại hội lần thứ nhất các Xô viết toàn Liên bang họp ở Mát-xcơ-va (12-1922) đã nhất trí thông qua bản tuyên bố thành lập Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết dựa trên cơ sở sự tự nguyện của các nước cộng hòa Xô viết. Năm 1924, bản hiến pháp đầu tiên của Liên Xô được thông qua, hoàn thành quá trình thành lập nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết”.",
+        source: "(Trích sgk lịch sử 11 Cánh Diều, trang 21)",
+        statements: [
+          { id: "tf-1-a", text: "a.Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết được thành lập tại Đại hội lần thứ nhất các Xô viết toàn Liên bang (12-1922).", answer: true },
+          { id: "tf-1-b", text: "b.Sự ra đời của Liên Xô bắt nguồn từ nguyên tắc tự quyết và có chính sách cưỡng chế của nước Nga.", answer: false },
+          { id: "tf-1-c", text: "c. Năm 1924, bản hiến pháp đầu tiên và duy nhất của Liên Xô đã được thông qua.", answer: false },
+          { id: "tf-1-d", text: "d. Năm 1924 đánh dấuquá trình thành lập nhà nước Liên bang Cộng hòa xã hội chủ nghĩa Xô Viết được hoàn thành.", answer: true }
+        ]
+      },
+      {
+        id: "tf-2",
+        stem: "<strong>Câu 2.</strong> Đọc đoạn tư liệu và chọn đúng hoặc sai ở mỗi ý A, B, C, D:",
+        passage: "“Tháng 2-1917 (theo lịch Nga), Đảng Bôn-sê-vích đã lãnh đạo nhân dân làm cách mạng lật đổ chế độ Nga Hoàng, bầu ra các Xô viết – chính quyền của công nhân, nông dân và binh lính. Giai cấp tư sản cũng thành lập Chính phủ lâm thời. Nước Nga xuất hiện cục diện hai chính quyền đại diện cho lợi ích các giai cấp khác nhau, vấn đề hòa bình và ruộng đất vẫn chưa được giải quyết”.",
+        source: "(Trích sgk lịch sử 11 Cánh Diều, trang 20)",
+        statements: [
+          { id: "tf-2-a", text: "a. Sau cách mạng tháng Hai, nước Nga xuất hiện cục diện hai chính quyền tồn tại là chính phủ lâm thời tư sản và Xô Viết.", answer: true },
+          { id: "tf-2-b", text: "b. Chính phủ lâm thời tư sản là chính quyền duy nhất ra đời sau cách mạng tháng Hai.", answer: false },
+          { id: "tf-2-c", text: "c. Sau cách mạng tháng Hai, chế độ Nga Hoàng đã bị sụp đổ.", answer: true },
+          { id: "tf-2-d", text: "d. Vấn đề hòa bình và ruộng đất chưa được giải quyết là nguyên nhân đưa tới cách mạng tháng Mười.", answer: true }
+        ]
+      },
+      {
+        id: "tf-3",
+        stem: "<strong>Câu 3. Đọc đoạn tư liệu sau đây.</strong>",
+        passage: "<em>Sau chiến tranh thế giới thứ hai, chủ nghĩa xã hội từ phạm vi một nước đã trở thành một hệ thống thế giới, trải dài từ châu Âu sang châu Á, lan tới vùng biển Ca-ri-bê thuộc khu vực Mỹ-la-tinh. Các nước xã hội chủ nghĩa ngày càng phát triển và lớn mạnh, có vị trí quan trọng trên thế giới.</em>",
+        source: "(Trích SGK sử 12 trang 24 - Bộ sách kết nối tri thức).",
+        statements: [
+          { id: "tf-3-a", text: "A. Hệ thống chủ nghĩa xã hội trên thế giới được hình thành sau chiến tranh thế giới thứ hai", answer: true },
+          { id: "tf-3-b", text: "B. Sau chiến tranh thế giới thứ hai trong quan hệ quốc tế chỉ tồn tại duy nhất hệ thống XHCN.", answer: false },
+          { id: "tf-3-c", text: "C. Những thành tựu của các nước XHCN đã khẳng định tính ưu việt của CNXH .", answer: true },
+          { id: "tf-3-d", text: "D. Sự lớn mạnh của hệ thống XHCN đã làm thất bại hoàn toàn âm mưu thiết lập trật tự thế giới đơn cực của Mỹ sau chiến tranh thế giới thứ hai.", answer: false }
+        ]
+      },
+      {
+        id: "tf-4",
+        stem: "<strong>Câu 4.</strong> Đọc đoạn tư liệu và chọn đúng hoặc sai ở mỗi ý A, B, C, D:",
+        passage: "<em>Thắng lợi của Hồng quân Liên Xô trong việc tiêu diệt chủ nghĩa phát xít ở Châu Âu tạo điều kiện thuận lợi cho nhân dân các nước Đông Âu nổi dậy giành chính quyền, thành lập nhà nước dân chủ nhân dân. Sau khi thành lập chính quyền dân chủ nhân dân, các nước Đông Âu hoàn thành việc thực hiện nhiệm vụ của cách mạng dân chủ nhân dân: tiến hành cải cách ruộng đất, quốc hữu hoá các nhà máy, xí nghiệp của tư bản, thực hiện các quyền tự do, dân chủ...</em>",
+        source: "( Trích SGK sử 12 trang 23 - Bộ sách kết nối tri thức).",
+        statements: [
+          { id: "tf-4-a", text: "a. Khi chiến tranh thế giới thứ hai đang diễn ra quyết liệt thì các nước Đông Âu đã có ý tưởng thành lập nhà nước dân chủ nhân dân.", answer: false },
+          { id: "tf-4-b", text: "b. Việc tiêu diệt chủ nghĩa phát xít của Hồng quân Liên Xô là điều kiện khách quan dẫn đến thành công của các nước Đông Âu trong công cuộc cải cách ruộng đất.", answer: true },
+          { id: "tf-4-c", text: "c. Quốc hữu hoá các nhà máy, xí nghiệp của tư bản là một trong các nhiệm vụ của cuộc cách mạng dân chủ nhân dân ở Đông Âu", answer: true },
+          { id: "tf-4-d", text: "d. Thể chế nhà nước dân chủ nhân dân của các nước Đông Âu được thành lập sau chiến tranh thế giới thứ hai.", answer: true }
+        ]
+      },
+      {
+        id: "tf-5",
+        stem: "<strong>Câu 5</strong>. Đọc đoạn tư liệu sau đây:",
+        passage: "“Liên Xô là nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật, chẳng những bảo vệ được nhà nước Xô Viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”.",
+        source: "(Hồ Chí Minh, <em>Cách mạng tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc,</em> trích trong: Hồ Chí Minh, <em>Toàn tập</em>, Tập 15, NXB Chính trị Quốc gia Sự thật, Hà nội, 2011, tr.388 – 389)",
+        statements: [
+          { id: "tf-5-a", text: "a. Liên Xô là nhà nước chuyên chính vô sản duy nhất trên thế giới.", answer: false },
+          { id: "tf-5-b", text: "b.Vừa mới ra đời Liên Xô đã đánh thắng cuộc can thiệp vũ trang của liên quân14 nước đế quốc.", answer: true },
+          { id: "tf-5-c", text: "c. Liên Xô đánh thắng phát xít Nhật ở châu Á là điều kiện khách quan thuận lợi để nhân dân Việt Nam giành thắng lợi trong Cách mạng tháng Tám năm 1945.", answer: true },
+          { id: "tf-5-d", text: "d. Cứu cả loài người thoát khỏi ách nô lệ chủ nghĩa phát xít là trách nhiệm của Liên Xô.", answer: false }
+        ]
+      },
+      {
+        id: "tf-6",
+        stem: "<strong>Câu 6</strong>. Đọc đoạn tư liệu sau đây:",
+        passage: "“Liên Xô là nhà nước chuyên chính vô sản đầu tiên, đã tỏ ra sức mạnh phi thường. Ngay từ khi mới thành lập, Liên Xô chẳng những đập tan được bọn phản cách mạng trong nước, mà còn đánh thắng cuộc can thiệp vũ trang của 14 nước đế quốc, chưa đầy 30 năm sau lại đánh thắng hoàn toàn bọn phát xít Đức – Ý – Nhật, chẳng những bảo vệ được nhà nước Xô Viết mình mà còn góp phần to lớn giải phóng nhiều nước khác, cứu cả loài người khỏi ách nô lệ của chủ nghĩa phát xít”.",
+        source: "(Hồ Chí Minh, <em>Cách mạng tháng Mười vĩ đại mở ra con đường giải phóng cho các dân tộc,</em> trích trong: Hồ Chí Minh, <em>Toàn tập</em>, Tập 15, NXB Chính trị Quốc gia Sự thật, Hà nội, 2011, tr.388 – 389)",
+        statements: [
+          { id: "tf-6-a", text: "a.Liên Xô là nhà nước chuyên chính vô sản đầu tiên trên thế giới.", answer: true },
+          { id: "tf-6-b", text: "b.Liên Xô đã đánh bại thù trong giặc ngoài sau khi vừa thành lập.", answer: true },
+          { id: "tf-6-c", text: "c. Chưa đầy 30 năm sau, Liên Xô bị sụp đổ trong tay chủ nghĩa phát xít.", answer: false },
+          { id: "tf-6-d", text: "d.Sự ra đời của Liên Xô chẳng những có ý nghĩa to lớn đối với nhân dân Liên Xôi mà cả đối với nhân loại thế giới.", answer: true }
+        ]
+      }
+    ];
+
+    const totalItems = mcqData.length + tfData.reduce((sum, q) => sum + q.statements.length, 0);
+    const state = {
+      mcq: {},
+      tf: {}
+    };
+
+    const counterEl = document.getElementById("counter");
+    const resetBtn = document.getElementById("resetBtn");
+    const mcqContainer = document.getElementById("mcqContainer");
+    const tfContainer = document.getElementById("tfContainer");
+
+    function updateCounter() {
+      const done = Object.keys(state.mcq).length + Object.keys(state.tf).length;
+      counterEl.textContent = `Đã làm: ${done} / ${totalItems}`;
+    }
+
+    function renderMcq() {
+      mcqContainer.innerHTML = "";
+      mcqData.forEach((q) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+        card.dataset.qid = q.id;
+
+        const stem = document.createElement("div");
+        stem.className = "q-stem";
+        stem.innerHTML = q.stem;
+        card.appendChild(stem);
+
+        const list = document.createElement("div");
+        list.className = "options-list";
+
+        const chosen = state.mcq[q.id];
+        const answered = chosen !== undefined;
+
+        q.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.disabled = answered;
+
+          const labelSpan = document.createElement("span");
+          labelSpan.textContent = optText;
+          btn.appendChild(labelSpan);
+
+          if (answered) {
+            if (idx === q.answer) {
+              btn.classList.add("is-correct");
+              const mark = document.createElement("span");
+              mark.className = "status-mark";
+              mark.textContent = "✓";
+              btn.appendChild(mark);
+            } else if (idx === chosen) {
+              btn.classList.add("is-wrong");
+              const mark = document.createElement("span");
+              mark.className = "status-mark";
+              mark.textContent = "✕";
+              btn.appendChild(mark);
+            }
+          } else {
+            btn.addEventListener("click", () => {
+              state.mcq[q.id] = idx;
+              renderMcqCard(card, q);
+              updateCounter();
+            });
+          }
+
+          list.appendChild(btn);
+        });
+
+        card.appendChild(list);
+        mcqContainer.appendChild(card);
+      });
+    }
+
+    function renderMcqCard(card, q) {
+      const chosen = state.mcq[q.id];
+      const buttons = card.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add("is-correct");
+          const mark = document.createElement("span");
+          mark.className = "status-mark";
+          mark.textContent = "✓";
+          btn.appendChild(mark);
+        } else if (idx === chosen) {
+          btn.classList.add("is-wrong");
+          const mark = document.createElement("span");
+          mark.className = "status-mark";
+          mark.textContent = "✕";
+          btn.appendChild(mark);
+        }
+      });
+    }
+
+    function renderTf() {
+      tfContainer.innerHTML = "";
+      tfData.forEach((q) => {
+        const card = document.createElement("section");
+        card.className = "question-card";
+
+        const stem = document.createElement("div");
+        stem.className = "q-stem";
+        stem.innerHTML = q.stem;
+        card.appendChild(stem);
+
+        const passage = document.createElement("div");
+        passage.className = "passage";
+        passage.innerHTML = q.passage;
+        card.appendChild(passage);
+
+        const source = document.createElement("div");
+        source.className = "passage-source";
+        source.innerHTML = q.source;
+        card.appendChild(source);
+
+        const tfList = document.createElement("div");
+        tfList.className = "tf-list";
+
+        q.statements.forEach((st) => {
+          const row = document.createElement("div");
+          row.className = "tf-row";
+
+          const text = document.createElement("div");
+          text.className = "tf-text";
+          text.textContent = st.text;
+          row.appendChild(text);
+
+          const actions = document.createElement("div");
+          actions.className = "tf-actions";
+
+          const trueBtn = document.createElement("button");
+          trueBtn.type = "button";
+          trueBtn.className = "tf-btn";
+          trueBtn.textContent = "Đúng";
+
+          const falseBtn = document.createElement("button");
+          falseBtn.type = "button";
+          falseBtn.className = "tf-btn";
+          falseBtn.textContent = "Sai";
+
+          const chosen = state.tf[st.id];
+          if (chosen !== undefined) {
+            applyTfResult(row, trueBtn, falseBtn, chosen, st.answer);
+          } else {
+            trueBtn.addEventListener("click", () => {
+              state.tf[st.id] = true;
+              applyTfResult(row, trueBtn, falseBtn, true, st.answer);
+              updateCounter();
+            });
+            falseBtn.addEventListener("click", () => {
+              state.tf[st.id] = false;
+              applyTfResult(row, trueBtn, falseBtn, false, st.answer);
+              updateCounter();
+            });
+          }
+
+          actions.appendChild(trueBtn);
+          actions.appendChild(falseBtn);
+          row.appendChild(actions);
+          tfList.appendChild(row);
+        });
+
+        card.appendChild(tfList);
+        tfContainer.appendChild(card);
+      });
+    }
+
+    function applyTfResult(row, trueBtn, falseBtn, chosen, answer) {
+      trueBtn.disabled = true;
+      falseBtn.disabled = true;
+
+      if (chosen === answer) {
+        row.classList.add("row-correct");
+        (answer ? trueBtn : falseBtn).classList.add("is-correct");
+      } else {
+        row.classList.add("row-wrong");
+        (chosen ? trueBtn : falseBtn).classList.add("is-wrong");
+        (answer ? trueBtn : falseBtn).classList.add("is-correct");
+      }
+    }
+
+    resetBtn.addEventListener("click", () => {
+      state.mcq = {};
+      state.tf = {};
+      renderMcq();
+      renderTf();
+      updateCounter();
+    });
+
+    renderMcq();
+    renderTf();
+    updateCounter();
+  </script>
+</body>
+</html>
